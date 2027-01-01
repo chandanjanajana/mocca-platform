@@ -1,16 +1,9 @@
-databases:
-  - name: mocca-postgres
-    databaseName: mocca
-    user: mocca
-    region: singapore
-    plan: basic-256mb
-
 services:
   - type: web
     name: mocca-marketplace
     runtime: python
     region: singapore
-    plan: starter
+    plan: free
     branch: main
     buildCommand: ./build.sh
     startCommand: gunicorn config.wsgi:application
@@ -23,9 +16,5 @@ services:
         value: "False"
       - key: SECRET_KEY
         generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mocca-postgres
-          property: connectionString
       - key: SECURE_SSL_REDIRECT
         value: "True"
