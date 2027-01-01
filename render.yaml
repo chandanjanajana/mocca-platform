@@ -11,7 +11,7 @@ services:
     runtime: python
     region: singapore
     plan: starter
-    branch: mocca-commerce-v2
+    branch: main
     buildCommand: ./build.sh
     startCommand: gunicorn config.wsgi:application
     healthCheckPath: /
