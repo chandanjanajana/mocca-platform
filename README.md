@@ -11,34 +11,44 @@ MOCCA is a Django marketplace foundation for physical products, digital download
 - Public marketplace category pages and product/course detail pages
 - Community discussion posts with administrator moderation
 - Booking requests
-- SQLite for local development and PostgreSQL configuration for deployment
 - Responsive marketplace homepage and navigation
+- Render deployment blueprint with managed PostgreSQL
 
-## Important MVP limitations
+## Deploy on Render
 
-This repository is a working MVP, not yet a complete commercial marketplace. Cart and checkout, payment gateway integration, shipping, refunds, automated seller payouts, paid course enrolment, private purchaser downloads, email verification and advanced seller self-service are not yet implemented. Do not accept real payments through this version.
+1. Push this repository to GitHub.
+2. Sign in to Render and choose **New → Blueprint**.
+3. Connect the GitHub repository and select the branch containing this deployment configuration.
+4. Render reads `render.yaml` and provisions the Django web service and PostgreSQL database.
+5. Review the services and estimated charges, then approve creation.
+6. Wait for the first deployment to finish. Open the generated `onrender.com` URL.
+7. Open the web service's **Shell** and create the first administrator:
 
-## Local development (Windows / VS Code)
+   ```bash
+   python manage.py createsuperuser
+   ```
 
-Install Python 3.11 or newer and VS Code. Open the project folder in VS Code and run:
+8. Sign in at `/admin/` and create categories, membership plans and marketplace listings.
+
+The blueprint sets `DEBUG=False`, generates a Django `SECRET_KEY`, connects PostgreSQL, collects static files and applies migrations during the build. Keep the secret key private. Do not commit production credentials to GitHub.
+
+### Custom domain
+
+After the Render service is live, add the domain in **Settings → Custom Domains** in Render. Follow the exact DNS records Render displays at your domain registrar. Render provisions HTTPS after DNS verification. A domain purchase and DNS access are required; the repository cannot configure those on your behalf.
+
+### Uploaded files
+
+The current Django media configuration writes uploads to the service filesystem. Render service filesystems are ephemeral, so product images and digital files can be lost during redeploys or restarts. Before accepting seller uploads or paid digital products, connect persistent object storage (for example, an S3-compatible service) and configure private access for purchaser-only downloads.
+
+## Local development
+
+Install Python 3.11 or newer:
 
 ```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-If PowerShell blocks virtual-environment activation, run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.venv\Scripts\Activate.ps1
-```
-
-Copy `.env.example` to `.env` and set a private development secret. Then:
-
-```powershell
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
@@ -47,43 +57,6 @@ python manage.py runserver
 Website: http://127.0.0.1:8000/  
 Admin: http://127.0.0.1:8000/admin/
 
-## Initial administration
+## MVP limitations
 
-1. Sign in at `/admin/`.
-2. Add membership plans.
-3. Add categories for the Store, Digital and Education divisions.
-4. Add products, courses, services, jobs and utility tools.
-5. Set content to Published where applicable.
-6. Review vendor applications under Vendor Profiles.
-7. Review subscription requests under Subscriptions.
-
-Membership activation is currently a manual administrator workflow. It is not proof of payment.
-
-## Production deployment
-
-Use a managed PostgreSQL database and persistent/private object storage for uploaded media. Configure secrets and environment variables in the hosting provider.
-
-Typical build command:
-
-```bash
-pip install -r requirements-render.txt && python manage.py collectstatic --noinput && python manage.py migrate
-```
-
-Start command:
-
-```bash
-gunicorn config.wsgi:application
-```
-
-Set `DEBUG=False`, a unique `SECRET_KEY`, the production `ALLOWED_HOSTS`, `DATABASE_URL` and HTTPS/CSRF trusted origins. Back up the database and uploaded media.
-
-## Before commercial launch
-
-- Implement cart, checkout, order lifecycle, payment signature verification and idempotent webhooks.
-- Implement refunds, shipping (for physical products) and a seller settlement ledger.
-- Enforce seller ownership checks on every seller create/edit/delete endpoint.
-- Restrict digital downloads to verified purchasers using private storage and expiring links.
-- Add email verification, password reset, rate limiting and stronger administrator security.
-- Publish privacy, terms, seller, refund and grievance policies.
-- Review Indian tax, consumer-protection and marketplace obligations with qualified professionals.
-- Test access control, upload limits, backups, restore procedures and security headers.
+This repository is not yet a complete commercial marketplace. Cart and checkout, payment gateway integration, shipping, refunds, seller payouts, paid course enrolment and purchaser-only digital downloads are not implemented. Do not accept real payments until these workflows, security controls and applicable Indian compliance requirements have been implemented and tested.
