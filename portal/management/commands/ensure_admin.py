@@ -1,11 +1,11 @@
 import os
 
 from django.contrib.auth import get_user_model
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    help = "Create the initial MOCCA administrator from Render environment variables."
+    help = "Create or configure the initial MOCCA administrator from Render environment variables."
 
     def handle(self, *args, **options):
         username = os.getenv("MOCCA_ADMIN_USERNAME", "").strip()
@@ -24,25 +24,14 @@ class Command(BaseCommand):
         User = get_user_model()
         user = User.objects.filter(**{User.USERNAME_FIELD: username}).first()
 
-        if user:
-            if not user.is_staff or not user.is_superuser:
-                user.is_staff = True
-                user.is_superuser = True
-                if email and hasattr(user, "email"):
-                    user.email = email
-                user.set_password(password)
-                user.save()
-                self.stdout.write(self.style.SUCCESS("Existing account granted administrator access and its password was reset from the configured secret."))
-            else:
-                self.stdout.write("Initial administrator already exists; no changes made.")
-            return
+        if user is None:
+            user = User(**{User.USERNAME_FIELD: username})
 
-        fields = {User.USERNAME_FIELD: username}
         if email and any(field.name == "email" for field in User._meta.fields):
-            fields["email"] = email
-        user = User(**fields)
+            user.email = email
         user.is_staff = True
         user.is_superuser = True
         user.set_password(password)
         user.save()
-        self.stdout.write(self.style.SUCCESS("Initial MOCCA administrator created."))
+
+        self.stdout.write(self.style.SUCCESS("MOCCA administrator is ready."))
