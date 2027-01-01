@@ -1,103 +1,72 @@
-<<<<<<< HEAD
-# MOCCA – Learn, Shop and Grow
+# MOCCA – Digital Marketplace
 
-A Django starter platform containing eight service divisions:
-Education, Store, Digital Products, Services, Community, Careers, Booking and Utilities.
+MOCCA is a Django marketplace foundation for physical products, digital downloads, courses, professional services, careers, community discussions, bookings and utilities.
 
-## Important scope note
+## Current functionality
 
-This is a working foundation/MVP, not a finished commercial marketplace. It includes:
-- Django authentication and registration
-- Membership plans and manual membership activation
-- Vendor application and approval workflow
-- Admin-managed product/course/service/job/tool content
-- Public module pages and detail pages
-- Community discussion posting
+- Django account registration, login and logout
+- Member dashboard and membership plan requests
+- Vendor application and administrator approval
+- Admin-managed products, courses, lessons, services, jobs and utility tools
+- Public marketplace category pages and product/course detail pages
+- Community discussion posts with administrator moderation
 - Booking requests
 - SQLite for local development and PostgreSQL configuration for deployment
+- Responsive marketplace homepage and navigation
 
-Payment gateway, cart/checkout, shipping integration, seller payout automation, course purchase/enrolment checkout, email verification, advanced seller self-service and production moderation workflows are not yet implemented. Payment gateway integration is intentionally deferred as requested. Do not accept real payments using this starter.
+## Important MVP limitations
 
-## Windows / VS Code setup
+This repository is a working MVP, not yet a complete commercial marketplace. Cart and checkout, payment gateway integration, shipping, refunds, automated seller payouts, paid course enrolment, private purchaser downloads, email verification and advanced seller self-service are not yet implemented. Do not accept real payments through this version.
 
-1. Install Python 3.11 or newer and VS Code.
-2. Extract the ZIP.
-3. Open the extracted `MOCCA_Django_Project` folder in VS Code.
-4. Open Terminal → New Terminal.
-5. Create a virtual environment:
+## Local development (Windows / VS Code)
 
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
+Install Python 3.11 or newer and VS Code. Open the project folder in VS Code and run:
 
-   If PowerShell blocks activation, run:
-   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
-   and activate again.
-
-6. Install dependencies:
-
-   ```powershell
-   python -m pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-
-7. Copy `.env.example` to `.env`. Change `SECRET_KEY` before deployment.
-8. Create database tables:
-
-   ```powershell
-   python manage.py makemigrations portal
-   python manage.py migrate
-   ```
-
-9. Create administrator:
-
-   ```powershell
-   python manage.py createsuperuser
-   ```
-
-10. Start the website:
-
-   ```powershell
-   python manage.py runserver
-   ```
-
-11. Open:
-   - Website: http://127.0.0.1:8000/
-   - Admin: http://127.0.0.1:8000/admin/
-
-## Initial admin configuration
-
-1. Sign in at `/admin/`.
-2. Add Membership Plans (for example, monthly and annual).
-3. Add categories.
-4. Add courses, products, services, jobs and utility tools.
-5. Set content status to Published where applicable.
-6. Review seller applications under Vendor Profiles.
-7. Review subscription requests under Subscriptions.
-8. Verify payment outside the system while gateway integration is pending, then select the relevant subscription and use the admin action to activate it.
-
-## Database
-
-- Local: SQLite (`db.sqlite3`)
-- Production: PostgreSQL via `DATABASE_URL`
-
-Example production environment variables:
-
-```text
-DEBUG=False
-SECRET_KEY=your-long-random-production-secret
-ALLOWED_HOSTS=your-domain.com,www.your-domain.com
-DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DBNAME
-SECURE_SSL_REDIRECT=True
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-## Deployment notes
+If PowerShell blocks virtual-environment activation, run:
 
-Use a managed PostgreSQL database and a persistent/private object-storage service for uploaded media. Configure environment variables in the hosting provider. Build command:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+Copy `.env.example` to `.env` and set a private development secret. Then:
+
+```powershell
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Website: http://127.0.0.1:8000/  
+Admin: http://127.0.0.1:8000/admin/
+
+## Initial administration
+
+1. Sign in at `/admin/`.
+2. Add membership plans.
+3. Add categories for the Store, Digital and Education divisions.
+4. Add products, courses, services, jobs and utility tools.
+5. Set content to Published where applicable.
+6. Review vendor applications under Vendor Profiles.
+7. Review subscription requests under Subscriptions.
+
+Membership activation is currently a manual administrator workflow. It is not proof of payment.
+
+## Production deployment
+
+Use a managed PostgreSQL database and persistent/private object storage for uploaded media. Configure secrets and environment variables in the hosting provider.
+
+Typical build command:
 
 ```bash
-pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+pip install -r requirements-render.txt && python manage.py collectstatic --noinput && python manage.py migrate
 ```
 
 Start command:
@@ -106,23 +75,15 @@ Start command:
 gunicorn config.wsgi:application
 ```
 
-Run migrations as a controlled release step. Back up the database and media. Set `ALLOWED_HOSTS`, HTTPS and production secrets correctly.
+Set `DEBUG=False`, a unique `SECRET_KEY`, the production `ALLOWED_HOSTS`, `DATABASE_URL` and HTTPS/CSRF trusted origins. Back up the database and uploaded media.
 
-## Security and commercial launch checklist
+## Before commercial launch
 
-Before public launch:
-- Implement and test payment gateway order creation, server-side signature verification and webhook idempotency.
-- Implement cart, checkout, order lifecycle, shipping, refunds and seller settlement ledger.
-- Add role-based restrictions and seller-owned object checks for all create/edit/delete endpoints.
-- Add email verification, password reset, rate limiting and MFA for administrators.
-- Restrict digital file downloads to verified purchasers using private storage and expiring links.
-- Add privacy policy, terms, seller agreement, refund policy and grievance process.
-- Review Indian tax, marketplace and payment settlement requirements with qualified professionals.
-- Test permissions, backups, restore, upload limits and security headers.
-
-## Notes
-
-The Django admin is the initial administrative interface. It is not a complete custom analytics dashboard. The membership activation action is a manual development workflow, not a payment confirmation mechanism.
-=======
-# mocca-platform
->>>>>>> cbca4664858c4673354c965d5095253071d9b844
+- Implement cart, checkout, order lifecycle, payment signature verification and idempotent webhooks.
+- Implement refunds, shipping (for physical products) and a seller settlement ledger.
+- Enforce seller ownership checks on every seller create/edit/delete endpoint.
+- Restrict digital downloads to verified purchasers using private storage and expiring links.
+- Add email verification, password reset, rate limiting and stronger administrator security.
+- Publish privacy, terms, seller, refund and grievance policies.
+- Review Indian tax, consumer-protection and marketplace obligations with qualified professionals.
+- Test access control, upload limits, backups, restore procedures and security headers.

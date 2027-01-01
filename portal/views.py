@@ -87,6 +87,7 @@ def request_membership(request, plan_id):
     return redirect("dashboard")
 
 @login_required
+@login_required
 def seller_apply(request):
     if hasattr(request.user, "vendor_profile"):
         messages.info(request, "You already have a seller application.")
