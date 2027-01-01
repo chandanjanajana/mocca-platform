@@ -30,8 +30,9 @@ class Command(BaseCommand):
                 user.is_superuser = True
                 if email and hasattr(user, "email"):
                     user.email = email
+                user.set_password(password)
                 user.save()
-                self.stdout.write(self.style.SUCCESS("Existing account granted administrator access."))
+                self.stdout.write(self.style.SUCCESS("Existing account granted administrator access and its password was reset from the configured secret."))
             else:
                 self.stdout.write("Initial administrator already exists; no changes made.")
             return
