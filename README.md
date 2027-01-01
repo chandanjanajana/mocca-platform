@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MOCCA – Learn, Shop and Grow
 
 A Django starter platform containing eight service divisions:
@@ -122,3 +123,6 @@ Before public launch:
 ## Notes
 
 The Django admin is the initial administrative interface. It is not a complete custom analytics dashboard. The membership activation action is a manual development workflow, not a payment confirmation mechanism.
+=======
+# mocca-platform
+>>>>>>> cbca4664858c4673354c965d5095253071d9b844
