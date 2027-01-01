@@ -14,31 +14,29 @@ MOCCA is a Django marketplace foundation for physical products, digital download
 - Responsive marketplace homepage and navigation
 - Render deployment blueprint with managed PostgreSQL
 
-## Deploy on Render
+## Free Render deployment (testing/demo)
 
 1. Push this repository to GitHub.
 2. Sign in to Render and choose **New → Blueprint**.
-3. Connect the GitHub repository and select the branch containing this deployment configuration.
-4. Render reads `render.yaml` and provisions the Django web service and PostgreSQL database.
-5. Review the services and estimated charges, then approve creation.
-6. Wait for the first deployment to finish. Open the generated `onrender.com` URL.
-7. Open the web service's **Shell** and create the first administrator:
+3. Connect `chandanjanajana/mocca-platform` and select `main`.
+4. Render reads `render.yaml`. Confirm the web service plan is **Free** before creating it.
+5. Wait for deployment and open the generated `onrender.com` URL.
 
-   ```bash
-   python manage.py createsuperuser
-   ```
+The free blueprint deploys the Django web service only. It uses SQLite because no permanent database is provisioned. Render's free web service sleeps after 15 minutes without traffic and its local filesystem is ephemeral. This means SQLite data, uploaded files and administrator-created listings can disappear after a restart, spin-down or redeploy. Use this setup only for a temporary demonstration; do not enter real customer data.
 
-8. Sign in at `/admin/` and create categories, membership plans and marketplace listings.
+To create the first administrator, use a one-off local environment with the same code and a persistent database, or temporarily use an eligible paid service with Shell access. The Render Free web service does not provide Dashboard Shell access.
 
-The blueprint sets `DEBUG=False`, generates a Django `SECRET_KEY`, connects PostgreSQL, collects static files and applies migrations during the build. Keep the secret key private. Do not commit production credentials to GitHub.
+### Permanent data at no cost
+
+For a longer-running free experiment, connect a separate free database provider and external object storage, after checking their current limits and terms. This is not provisioned by the Render-only free blueprint. Keep regular exports and backups; free-tier services can change or suspend usage.
 
 ### Custom domain
 
-After the Render service is live, add the domain in **Settings → Custom Domains** in Render. Follow the exact DNS records Render displays at your domain registrar. Render provisions HTTPS after DNS verification. A domain purchase and DNS access are required; the repository cannot configure those on your behalf.
+A free Render web service can use its generated `onrender.com` address. A custom domain requires owning the domain; follow the DNS records Render shows under **Settings → Custom Domains**. HTTPS is provisioned after DNS verification.
 
 ### Uploaded files
 
-The current Django media configuration writes uploads to the service filesystem. Render service filesystems are ephemeral, so product images and digital files can be lost during redeploys or restarts. Before accepting seller uploads or paid digital products, connect persistent object storage (for example, an S3-compatible service) and configure private access for purchaser-only downloads.
+Do not rely on the Render service filesystem for product images or digital files. Use external object storage before accepting seller uploads or paid digital products.
 
 ## Local development
 
