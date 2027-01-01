@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="detail-shell"><span class="badge bg-primary">{{ kind|title }}</span><h1 class="mt-3">{{ item.title }}</h1>
+{% if item.organisation %}<p class="text-muted">{{ item.organisation }} · {{ item.location }}</p>{% endif %}
+{% if item.description %}<p class="lead">{{ item.description|linebreaks }}</p>{% endif %}
+{% if item.summary %}<p class="lead">{{ item.summary|linebreaks }}</p>{% endif %}
+{% if item.price %}<h3>₹{{ item.price }}</h3>{% endif %}
+{% if kind == "service" %}<a href="{% url 'booking_request' item.id %}" class="btn btn-primary">Request a booking</a>{% endif %}
+{% if item.instructions %}<h4>Instructions</h4>{{ item.instructions|linebreaks }}{% endif %}
+</div>{% endblock %}

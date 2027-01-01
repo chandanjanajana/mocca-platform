@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="mb-1">My dashboard</h1><p class="text-muted">Welcome, {{ user.first_name|default:user.username }}.</p>
+<div class="row g-3">
+ <div class="col-lg-8"><div class="card p-4 h-100"><h4>Membership status</h4>
+ {% if subscription %}<span class="badge bg-success align-self-start">Active</span><p class="mt-2">{{ subscription.plan.name }} · Valid until {{ subscription.expires_at|date:"d M Y" }}</p>
+ {% else %}<span class="badge bg-warning text-dark align-self-start">No active membership</span><p class="mt-2">Select a membership plan to request activation.</p><a class="btn btn-primary align-self-start" href="{% url 'membership' %}">View plans</a>{% endif %}
+ {% for item in pending_subscriptions %}<p class="small text-muted mt-2">Pending request: {{ item.plan.name }}. Payment gateway is not yet connected; administrator verification is required.</p>{% endfor %}
+ </div></div>
+ <div class="col-lg-4"><div class="card p-4 h-100"><h4>Seller centre</h4>{% if user.vendor_profile %}<p>Status: <strong>{{ user.vendor_profile.get_status_display }}</strong></p>{% else %}<p>Apply to sell your products on MOCCA.</p><a href="{% url 'seller_apply' %}" class="btn btn-outline-primary">Become a seller</a>{% endif %}</div></div>
+</div>
+<div class="row g-3 mt-1"><div class="col-md-6"><div class="card p-3"><h5>My courses</h5>{% for c in my_courses %}<p>{{ c.title }}</p>{% empty %}<p class="text-muted">No courses created.</p>{% endfor %}</div></div>
+<div class="col-md-6"><div class="card p-3"><h5>My products</h5>{% for p in my_products %}<p>{{ p.title }} — {{ p.get_status_display }}</p>{% empty %}<p class="text-muted">No products listed.</p>{% endfor %}</div></div></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ title }}</h1><p class="lead text-muted">{{ description }}</p>
+{% if products %}<div class="row g-3">{% for item in products %}<div class="col-md-4"><div class="card h-100 p-3"><h5>{{ item.title }}</h5><p>{{ item.description|truncatewords:20 }}</p><strong>₹{{ item.price }}</strong><a class="btn btn-sm btn-primary mt-2" href="{% url 'product_detail' item.slug %}">Details</a></div></div>{% endfor %}</div>{% endif %}
+{% if courses %}<div class="row g-3">{% for item in courses %}<div class="col-md-4"><div class="card p-3 h-100"><h5>{{ item.title }}</h5><p>{{ item.summary|truncatewords:20 }}</p><strong>₹{{ item.price }}</strong><a class="btn btn-sm btn-primary mt-2" href="{% url 'course_detail' item.slug %}">View course</a></div></div>{% empty %}<p>No published courses yet.</p>{% endfor %}</div>{% endif %}
+{% if services %}<div class="row g-3">{% for item in services %}<div class="col-md-4"><div class="card p-3 h-100"><h5>{{ item.title }}</h5><p>{{ item.description|truncatewords:20 }}</p><strong>₹{{ item.price }}</strong><a class="btn btn-sm btn-primary mt-2" href="{% url 'service_detail' item.slug %}">View service</a></div></div>{% empty %}<p>No published services yet.</p>{% endfor %}</div>{% endif %}
+{% if jobs %}{% for item in jobs %}<div class="card p-3 mb-2"><h5><a href="{% url 'job_detail' item.slug %}">{{ item.title }}</a></h5>{{ item.organisation }} · {{ item.location }}</div>{% empty %}<p>No current opportunities.</p>{% endfor %}{% endif %}
+{% if tools %}{% for item in tools %}<div class="card p-3 mb-2"><a href="{% url 'utility_detail' item.slug %}">{{ item.title }}</a><p>{{ item.description }}</p></div>{% empty %}<p>No tools published yet.</p>{% endfor %}{% endif %}
+{% if slug == "community" %}<p><a class="btn btn-primary" href="{% url 'forum' %}">Open community forum</a></p>{% endif %}
+{% if not products and not courses and not services and not jobs and not tools and slug != "community" %}<p class="text-muted">This division is ready. Add content through the administrator dashboard.</p>{% endif %}
+{% endblock %}

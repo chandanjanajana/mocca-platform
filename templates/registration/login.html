@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Login | MOCCA{% endblock %}
+{% block content %}<div class="form-shell"><h2>Member login</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Login</button></form><p class="mt-3">New to MOCCA? <a href="{% url 'register' %}">Create an account</a></p></div>{% endblock %}
