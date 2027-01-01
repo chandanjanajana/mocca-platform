@@ -6,7 +6,7 @@ services:
     plan: free
     branch: main
     buildCommand: ./build.sh
-    startCommand: gunicorn config.wsgi:application
+    startCommand: bash start.sh
     healthCheckPath: /
     autoDeploy: true
     envVars:
